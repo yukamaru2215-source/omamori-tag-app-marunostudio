@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Zen_Maru_Gothic, Noto_Sans_JP } from 'next/font/google'
+import { TagIcon, PrinterIcon } from '../icons'
 
 const zenMaru = Zen_Maru_Gothic({ weight: '900', variable: '--font-zen-maru' })
 const notoSansJP = Noto_Sans_JP({ weight: ['400', '700', '900'], variable: '--font-noto-sans-jp' })
@@ -171,7 +172,7 @@ export default function GuidePrintPage() {
 
       <div className="no-print fixed top-4 right-4 flex gap-2 z-50">
         <button onClick={() => router.back()} className="bg-white border border-[#DDE4DA] text-[#66786C] px-4 py-2 rounded-xl text-sm font-bold shadow">← 戻る</button>
-        <button onClick={() => window.print()} className="bg-[#1A6640] text-white px-5 py-2 rounded-xl text-sm font-bold shadow">🖨️ 印刷 / PDF保存</button>
+        <button onClick={() => window.print()} className="bg-[#1A6640] text-white px-5 py-2 rounded-xl text-sm font-bold shadow flex items-center gap-1.5"><PrinterIcon className="w-4 h-4" />印刷 / PDF保存</button>
       </div>
 
       <main className={`${zenMaru.variable} ${notoSansJP.variable} print-root max-w-[1180px] mx-auto px-10 py-9 bg-[#F6F7F1] text-[#1B2A20]`} style={{ fontFamily: 'var(--font-noto-sans-jp), sans-serif' }}>
@@ -182,7 +183,7 @@ export default function GuidePrintPage() {
             <div className="text-2xl font-black text-[#1B2A20] leading-tight" style={{ fontFamily: 'var(--font-zen-maru), var(--font-noto-sans-jp), sans-serif' }}>画面で見る はじめてガイド</div>
             <div className="text-sm text-[#66786C]">個人でご利用の方向け</div>
           </div>
-          <div className="text-4xl">🏷️</div>
+          <TagIcon className="w-9 h-9 text-[#1A6640]" />
         </div>
 
         {/* QR + URL */}
@@ -222,7 +223,7 @@ export default function GuidePrintPage() {
 
         {/* おまもりタグとは */}
         <div className="mb-5 bg-[#1A6640] rounded-xl p-5 text-white flex gap-3 items-start">
-          <div className="text-2xl flex-shrink-0">🏷️</div>
+          <TagIcon className="w-6 h-6 flex-shrink-0" />
           <div>
             <div className="font-black text-sm mb-1" style={{ fontFamily: 'var(--font-zen-maru), var(--font-noto-sans-jp), sans-serif' }}>おまもりタグとは？</div>
             <div className="text-xs leading-relaxed opacity-90">

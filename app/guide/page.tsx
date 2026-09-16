@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Zen_Maru_Gothic, Noto_Sans_JP } from 'next/font/google'
+import { TagIcon, KeyIcon, NoteIcon, PhoneIcon, BulbIcon, WarningIcon, CheckIcon, LockIcon, ChatIcon, PrinterIcon } from './icons'
 
 const zenMaru = Zen_Maru_Gothic({
   weight: '900',
@@ -229,7 +230,7 @@ export default function GuidePage() {
 
       <div className="guide-visual__topbar">
         <Link href="/" className="guide-visual__back">← トップへ戻る</Link>
-        <Link href="/guide/print" className="guide-visual__print">🖨️ A4で印刷する</Link>
+        <Link href="/guide/print" className="guide-visual__print"><PrinterIcon className="w-3.5 h-3.5 inline -mt-0.5 mr-1" />A4で印刷する</Link>
       </div>
 
 <div className="wrap">
@@ -238,7 +239,7 @@ export default function GuidePage() {
     <span className="mast__eyebrow"><span className="dot"></span>おまもりタグ　保護者向け</span>
     <h1>使い方ガイド</h1>
     <p>書き込み済みのタグを購入した場合も、自分でNFCタグ・QRコードを用意する場合も、実際の画面を見ながら進められます。すべて入力し終えなくても、途中の状態でいつでも保存されます。</p>
-    <div className="mast__note">📱 このガイド内の画面はアプリの実際の見た目を再現したイメージです（タップはできません）</div>
+    <div className="mast__note"><PhoneIcon className="w-4 h-4 shrink-0" />このガイド内の画面はアプリの実際の見た目を再現したイメージです（タップはできません）</div>
   </header>
 
   <div className="steps">
@@ -254,15 +255,15 @@ export default function GuidePage() {
           <li><span className="dot">1</span><span className="txt">タグをかざすと自動で <strong>お子さまの登録画面</strong>（ステップ3）が開きます</span></li>
           <li><span className="dot">2</span><span className="txt">ログインがまだの場合は、その場で <strong>②ログイン画面</strong> に移ります</span></li>
         </ol>
-        <div className="step__aside good">💡 先にログイン（またはアカウント作成）だけ済ませてから、タグをかざすと入力し直しがなくスムーズです。</div>
+        <div className="step__aside good"><BulbIcon className="w-4 h-4 shrink-0" />先にログイン（またはアカウント作成）だけ済ませてから、タグをかざすと入力し直しがなくスムーズです。</div>
       </div>
       <div className="device-col">
         <div className="flow">
-          <div className="flow__node"><div className="ic">🏷️</div><div className="lb">タグを<br/>かざす</div><div className="sub">/tag/xxxx</div></div>
+          <div className="flow__node"><div className="ic"><TagIcon className="w-7 h-7 mx-auto text-[#1A6640]" /></div><div className="lb">タグを<br/>かざす</div><div className="sub">/tag/xxxx</div></div>
           <div className="flow__arrow">→</div>
-          <div className="flow__node"><div className="ic">🔑</div><div className="lb">ログイン／<br/>新規登録</div><div className="sub">未ログイン時のみ</div></div>
+          <div className="flow__node"><div className="ic"><KeyIcon className="w-7 h-7 mx-auto text-[#1A6640]" /></div><div className="lb">ログイン／<br/>新規登録</div><div className="sub">未ログイン時のみ</div></div>
           <div className="flow__arrow">→</div>
-          <div className="flow__node"><div className="ic">📝</div><div className="lb">お子さまを<br/>登録</div><div className="sub">ステップ3</div></div>
+          <div className="flow__node"><div className="ic"><NoteIcon className="w-7 h-7 mx-auto text-[#1A6640]" /></div><div className="lb">お子さまを<br/>登録</div><div className="sub">ステップ3</div></div>
         </div>
         <p className="device-caption">購入した書き込み済みタグをかざした場合の流れ</p>
       </div>
@@ -316,8 +317,8 @@ export default function GuidePage() {
           <li><span className="dot">1</span><span className="txt">「呼び名」「年齢」を入力（必須はここだけ）</span></li>
           <li><span className="dot">2</span><span className="txt">規約に同意して<strong>「登録する」</strong>をタップ</span></li>
         </ol>
-        <div className="step__aside good">✅ タグをかざして開いた場合、「登録する」を押した瞬間にこのタグとお子さまが自動的に紐づきます。あとから改めてタグに何かを書き込む必要はありません（ステップ6は不要です）。</div>
-        <div className="step__aside">💡 詳しいアレルギー・持病・緊急連絡先などは、次のステップで後からいくらでも追加・修正できます。</div>
+        <div className="step__aside good"><CheckIcon className="w-4 h-4 shrink-0" />タグをかざして開いた場合、「登録する」を押した瞬間にこのタグとお子さまが自動的に紐づきます。あとから改めてタグに何かを書き込む必要はありません（ステップ6は不要です）。</div>
+        <div className="step__aside"><BulbIcon className="w-4 h-4 shrink-0" />詳しいアレルギー・持病・緊急連絡先などは、次のステップで後からいくらでも追加・修正できます。</div>
       </div>
       <div className="device-col">
         <div className="device">
@@ -466,7 +467,7 @@ export default function GuidePage() {
           <li><span className="dot">1</span><span className="txt"><strong>「📋 URLをコピー」</strong>してNFC Toolsアプリなどで書き込む</span></li>
           <li><span className="dot">2</span><span className="txt">NFCタグが無い場合は<strong>「📱 QRコード」</strong>を印刷するだけでもOK</span></li>
         </ol>
-        <div className="step__aside">⚠️ URLの再発行はタグの書き直しが必要なので、紛失以外では基本的に不要です。</div>
+        <div className="step__aside"><WarningIcon className="w-4 h-4 shrink-0" />URLの再発行はタグの書き直しが必要なので、紛失以外では基本的に不要です。</div>
       </div>
       <div className="device-col">
         <div className="device">
@@ -553,7 +554,7 @@ export default function GuidePage() {
                 <div className="app-hd" style={{background: '#E6F4EC', color: '#1A6640'}}>📞 緊急連絡先</div>
                 <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
                   <div><div style={{fontWeight: '800', fontSize: '10.5px'}}>母</div><div className="app-muted">関係：母</div></div>
-                  <div className="app-pill green">📞 090-xxxx</div>
+                  <div className="app-pill green">📞 電話をかける</div>
                 </div>
               </div>
               <div style={{background: '#FCEAEA', border: '1px solid #E8AAAA', borderRadius: '12px', padding: '10px', textAlign: 'center', position: 'relative'}}>
@@ -578,11 +579,11 @@ export default function GuidePage() {
 
   <div className="closing">
     <div className="card">
-      <h3>🔒 もっと厳重に見せたい情報がある場合</h3>
+      <h3 style={{display: 'flex', alignItems: 'center', gap: '6px'}}><LockIcon className="w-4 h-4 text-[#1A6640]" />もっと厳重に見せたい情報がある場合</h3>
       <p>保育園などの施設コードで紐づけると、「🔒 鍵付き」の項目はスタッフ用NFCタグでPIN認証した人だけが見られるようになります。緊急連絡先や持薬など、より配慮したい情報にご活用ください。</p>
     </div>
     <div className="card">
-      <h3>💬 うまくいかないときは</h3>
+      <h3 style={{display: 'flex', alignItems: 'center', gap: '6px'}}><ChatIcon className="w-4 h-4 text-[#1A6640]" />うまくいかないときは</h3>
       <p>アプリ内の「よくある質問」もあわせてご確認ください。解決しない場合は <a href="mailto:info@marunostudio.com">info@marunostudio.com</a> までご連絡ください。</p>
     </div>
   </div>
