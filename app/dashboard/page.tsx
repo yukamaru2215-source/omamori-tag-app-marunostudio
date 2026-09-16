@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabase'
 import { Child } from '@/lib/types'
 import { useTagScanner } from '@/lib/useTagScanner'
 import PushManager from '@/app/push-manager'
+import { TagIcon, ShieldIcon, GearIcon, PhoneIcon, CameraIcon, BookIcon, QuestionIcon, InboxIcon } from '@/app/components/icons'
 
 function updateBadge(count: number) {
   if (!('setAppBadge' in navigator)) return
@@ -128,15 +129,15 @@ export default function DashboardPage() {
         </div>
 
         {isAdmin && (
-          <Link href="/admin" className="block w-full text-center bg-[#EBF0FA] text-[#1A50A0] py-3 rounded-xl font-bold text-sm border border-[#A0BCE8] mb-4">
-            ⚙️ 管理者画面
+          <Link href="/admin" className="flex items-center justify-center gap-2 bg-[#EBF0FA] text-[#1A50A0] py-3 rounded-xl font-bold text-sm border border-[#A0BCE8] mb-4">
+            <GearIcon className="w-4 h-4" />管理者画面
           </Link>
         )}
 
         {userId && <PushManager parentId={userId} />}
 
         <div className="bg-[#E6F4EC] rounded-xl px-4 py-3 border border-[#B8D9C8] mb-4 text-xs text-[#1A6640] leading-relaxed">
-          <p className="font-bold mb-1">🏷️ おまもりタグについて</p>
+          <p className="font-bold mb-1 flex items-center gap-1.5"><TagIcon className="w-3.5 h-3.5" />おまもりタグについて</p>
           <p>このアプリはあくまでサブの「おまもり」として活用するものです。緊急時は自己判断せず、必ず医療機関・救急の指示に従ってください。</p>
           <p className="mt-1 text-[#5A6E62]">登録情報（古い情報・誤った情報を含む）の管理・更新は保護者の責任となります。ネットワーク障害等で緊急時に閲覧できない場合があることもご了承ください。</p>
         </div>
@@ -147,14 +148,14 @@ export default function DashboardPage() {
 
         {children.length === 0 ? (
           <div className="bg-white rounded-2xl p-6 text-center border border-[#E0EAE2] shadow-sm mb-4">
-            <div className="text-3xl mb-2">🛡️</div>
+            <ShieldIcon className="w-9 h-9 mx-auto mb-2 text-[#B8D9C8]" />
             <div className="text-sm text-[#7A8E80]">まだ登録されていません</div>
           </div>
         ) : (
           children.map(child => (
             <div key={child.id} className="bg-white rounded-2xl p-4 border border-[#E0EAE2] shadow-sm mb-3">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-12 h-12 rounded-xl bg-[#E6F4EC] flex items-center justify-center text-2xl">🛡️</div>
+                <div className="w-12 h-12 rounded-xl bg-[#E6F4EC] flex items-center justify-center"><ShieldIcon className="w-6 h-6 text-[#1A6640]" /></div>
                 <div>
                   <div className="font-black text-[#0E1A12]">{child.display_name}</div>
                   <div className="text-xs text-[#7A8E80]">{child.age}</div>
@@ -167,8 +168,8 @@ export default function DashboardPage() {
                 <Link href={`/edit/${child.id}`} className="flex-1 text-center bg-[#F4F7F5] text-[#3A4A3E] py-2 rounded-xl text-sm font-bold border border-[#E0EAE2]">
                   編集する
                 </Link>
-                <Link href={`/nfc/${child.id}`} className="w-full text-center bg-[#EBF0FA] text-[#1A50A0] py-2 rounded-xl text-sm font-bold border border-[#A0BCE8]">
-                  🏷️ NFCタグ / QR
+                <Link href={`/nfc/${child.id}`} className="w-full flex items-center justify-center gap-1.5 bg-[#EBF0FA] text-[#1A50A0] py-2 rounded-xl text-sm font-bold border border-[#A0BCE8]">
+                  <TagIcon className="w-3.5 h-3.5" />NFCタグ / QR
                 </Link>
               </div>
             </div>
@@ -176,7 +177,7 @@ export default function DashboardPage() {
         )}
 
         <div className="bg-white rounded-2xl p-5 border border-[#E0EAE2] shadow-sm mb-3">
-          <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-2">🏷️ 新しいタグで登録する</div>
+          <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-2 flex items-center gap-1.5"><TagIcon className="w-3.5 h-3.5" />新しいタグで登録する</div>
           <div className="text-sm text-[#7A8E80] mb-3">お手持ちの未登録の「おまもりタグ」を、NFCタッチかQR読み取りでそのまま登録できます。</div>
 
           {scanMode === 'idle' && (
@@ -184,15 +185,15 @@ export default function DashboardPage() {
               <button
                 onClick={startNfc}
                 disabled={!nfcSupported}
-                className="flex-1 bg-[#1A6640] text-white py-3 rounded-xl font-bold text-sm disabled:opacity-40"
+                className="flex-1 bg-[#1A6640] text-white py-3 rounded-xl font-bold text-sm disabled:opacity-40 flex items-center justify-center gap-1.5"
               >
-                📱 NFCでタッチ
+                <PhoneIcon className="w-4 h-4" />NFCでタッチ
               </button>
               <button
                 onClick={startQr}
-                className="flex-1 bg-[#E6F4EC] text-[#1A6640] py-3 rounded-xl font-bold text-sm"
+                className="flex-1 bg-[#E6F4EC] text-[#1A6640] py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-1.5"
               >
-                📷 QRを読み取る
+                <CameraIcon className="w-4 h-4" />QRを読み取る
               </button>
             </div>
           )}
@@ -202,7 +203,7 @@ export default function DashboardPage() {
 
           {scanMode === 'nfc' && (
             <div className="text-center py-6">
-              <div className="text-4xl mb-2 animate-pulse">📱</div>
+              <PhoneIcon className="w-9 h-9 mx-auto mb-2 text-[#1A6640] animate-pulse" />
               <div className="text-sm font-bold text-[#0E1A12] mb-1">タグをスマホの背面に近づけてください…</div>
               <button onClick={stopScan} className="text-xs text-[#B83030] font-bold mt-2">キャンセル</button>
             </div>
@@ -223,7 +224,7 @@ export default function DashboardPage() {
 
         <Link href="/guide" className="flex items-center justify-between bg-white border border-[#E0EAE2] rounded-2xl px-4 py-3 shadow-sm mb-3">
           <div className="flex items-center gap-2">
-            <span className="text-lg">📘</span>
+            <BookIcon className="w-4 h-4 text-[#1A6640]" />
             <span className="font-bold text-sm text-[#0E1A12]">使い方ガイド</span>
           </div>
           <span className="text-[#7A8E80] text-sm">›</span>
@@ -231,7 +232,7 @@ export default function DashboardPage() {
 
         <Link href="/faq" className="flex items-center justify-between bg-white border border-[#E0EAE2] rounded-2xl px-4 py-3 shadow-sm mb-3">
           <div className="flex items-center gap-2">
-            <span className="text-lg">❓</span>
+            <QuestionIcon className="w-4 h-4 text-[#1A6640]" />
             <span className="font-bold text-sm text-[#0E1A12]">よくある質問</span>
           </div>
           <span className="text-[#7A8E80] text-sm">›</span>
@@ -239,7 +240,7 @@ export default function DashboardPage() {
 
         <Link href="/inbox" className="flex items-center justify-between bg-white border border-[#E0EAE2] rounded-2xl px-4 py-3 shadow-sm">
           <div className="flex items-center gap-2">
-            <span className="text-lg">📬</span>
+            <InboxIcon className="w-4 h-4 text-[#1A6640]" />
             <span className="font-bold text-sm text-[#0E1A12]">お知らせ一覧</span>
           </div>
           <div className="flex items-center gap-2">

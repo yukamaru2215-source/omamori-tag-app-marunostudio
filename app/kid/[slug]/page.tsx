@@ -6,6 +6,11 @@ import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import { ChildFull, DEFAULT_FIELD_VISIBILITY } from '@/lib/types'
 import FontSizeToggle from '@/app/components/FontSizeToggle'
+import {
+  UsersIcon, EditIcon, HouseIcon, KeyIcon, LockIcon, CheckIcon, PinIcon, WarningIcon,
+  BriefcaseIcon, ShieldIcon, CardIcon, SyringeIcon, HeartIcon, CheckMarkIcon, CalendarIcon,
+  PillIcon, CallIcon, HospitalIcon, NoteIcon, SchoolIcon, TagIcon,
+} from '@/app/components/icons'
 
 export default function KidPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params)
@@ -148,30 +153,30 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
   // 保護者向け導線：本人なら編集へ、未ログインならログインへ
   const parentSection = !authChecked ? null : (
     <div className="bg-white rounded-2xl p-5 border border-[#E0EAE2] shadow-sm mb-4">
-      <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-2">👨‍👩‍👧 保護者の方へ</div>
+      <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-2 flex items-center gap-1.5"><UsersIcon className="w-3.5 h-3.5" />保護者の方へ</div>
       {isOwner ? (
         <>
           <div className="text-sm text-[#7A8E80] mb-4 leading-relaxed">
             このタグはあなたのお子さまのものです。{isLost ? '無効化の解除や情報の修正' : '登録内容の修正'}はこちらから行えます。
           </div>
-          <Link href={`/edit/${child.id}`} className="block w-full bg-[#1A6640] text-white py-3 rounded-xl font-bold text-sm text-center mb-2">
-            ✏️ この子の情報を編集する
+          <Link href={`/edit/${child.id}`} className="flex items-center justify-center gap-1.5 w-full bg-[#1A6640] text-white py-3 rounded-xl font-bold text-sm text-center mb-2">
+            <EditIcon className="w-4 h-4" />この子の情報を編集する
           </Link>
-          <Link href="/dashboard" className={subBtn}>🏠 マイページへ</Link>
+          <Link href="/dashboard" className={`${subBtn} flex items-center justify-center gap-1.5`}><HouseIcon className="w-4 h-4" />マイページへ</Link>
         </>
       ) : parentId ? (
         <>
           <div className="text-sm text-[#7A8E80] mb-4 leading-relaxed">
             ログイン中のアカウントでは、このタグの情報は編集できません。
           </div>
-          <Link href="/dashboard" className={subBtn}>🏠 マイページへ</Link>
+          <Link href="/dashboard" className={`${subBtn} flex items-center justify-center gap-1.5`}><HouseIcon className="w-4 h-4" />マイページへ</Link>
         </>
       ) : (
         <>
           <div className="text-sm text-[#7A8E80] mb-4 leading-relaxed">
             このタグの持ち主の方は、ログインすると登録内容の確認・修正ができます。
           </div>
-          <Link href="/login" className={subBtn}>🔑 保護者ログイン</Link>
+          <Link href="/login" className={`${subBtn} flex items-center justify-center gap-1.5`}><KeyIcon className="w-4 h-4" />保護者ログイン</Link>
         </>
       )}
     </div>
@@ -182,7 +187,7 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
     <main className="min-h-screen bg-[#F4F7F5] flex items-center justify-center p-6">
       <div className="max-w-sm w-full">
         <div className="bg-white rounded-2xl p-6 border border-[#E0EAE2] shadow-sm text-center mb-4">
-          <div className="text-5xl mb-4">🔒</div>
+          <LockIcon className="w-11 h-11 mx-auto mb-4 text-[#1A6640]" />
           <div className="font-black text-xl text-[#0E1A12] mb-2">このタグは現在無効化されています</div>
           <div className="text-sm text-[#7A8E80] leading-relaxed">
             タグの持ち主によってアクセスが一時的に制限されています。
@@ -193,7 +198,7 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         <div className={`rounded-2xl p-5 border mb-4 ${notifyState === 'done' ? 'bg-[#E6F4EC] border-[#C2D4C6]' : 'bg-[#FDF5E4] border-[#E8C880]'}`}>
           {notifyState === 'done' ? (
             <div className="text-center">
-              <div className="text-4xl mb-2">✅</div>
+              <CheckIcon className="w-9 h-9 mx-auto mb-2 text-[#1A6640]" />
               <div className="font-black text-[#1A6640]">保護者へ通知しました</div>
               <div className="text-sm text-[#7A8E80] mt-1">ご協力ありがとうございました</div>
             </div>
@@ -217,8 +222,8 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
             <div className="text-center">
               <div className="text-sm font-bold text-[#926010] mb-1">このタグを発見しましたか？</div>
               <div className="text-xs text-[#7A8E80] mb-3">ボタンを押すと持ち主へ通知が届きます</div>
-              <button onClick={() => setNotifyState('confirm')} disabled={notifyState === 'sending'} className="w-full bg-[#1A6640] text-white py-4 rounded-xl font-black text-base">
-                📍 発見を保護者に知らせる
+              <button onClick={() => setNotifyState('confirm')} disabled={notifyState === 'sending'} className="w-full flex items-center justify-center gap-1.5 bg-[#1A6640] text-white py-4 rounded-xl font-black text-base">
+                <PinIcon className="w-4 h-4" />発見を保護者に知らせる
               </button>
               <div className="text-xs text-[#7A8E80] mt-2">個人情報は表示されません</div>
             </div>
@@ -237,8 +242,8 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
   return (
     <main className="min-h-screen bg-[#F4F7F5]">
       {hasSevere && (
-        <div className="bg-[#B83030] text-white text-center py-3 text-sm font-bold">
-          ⚠️ 重篤なアレルギーがあります
+        <div className="bg-[#B83030] text-white text-center py-3 text-sm font-bold flex items-center justify-center gap-1.5">
+          <WarningIcon className="w-4 h-4" />重篤なアレルギーがあります
         </div>
       )}
 
@@ -248,25 +253,25 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
           <div className="font-black text-xl text-[#0E1A12] flex-1">{child.display_name} の健康情報</div>
           <FontSizeToggle />
           {staffAuthed && (
-            <button onClick={handleStaffLogout} className="text-xs bg-[#E6F4EC] text-[#1A6640] px-3 py-1 rounded-full font-bold border border-[#B8D9C8]">
-              🧑‍💼 スタッフ認証済 ✕
+            <button onClick={handleStaffLogout} className="text-xs bg-[#E6F4EC] text-[#1A6640] px-3 py-1 rounded-full font-bold border border-[#B8D9C8] flex items-center gap-1">
+              <BriefcaseIcon className="w-3 h-3" />スタッフ認証済 ✕
             </button>
           )}
         </div>
 
         {/* プロフィール */}
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#E0EAE2] mb-4 flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-[#E6F4EC] flex items-center justify-center text-3xl flex-shrink-0">🛡️</div>
+          <div className="w-16 h-16 rounded-2xl bg-[#E6F4EC] flex items-center justify-center flex-shrink-0"><ShieldIcon className="w-8 h-8 text-[#1A6640]" /></div>
           <div>
             <div className="text-2xl font-black text-[#0E1A12]">{child.display_name}</div>
             <div className="text-xs text-[#7A8E80] mt-1">{child.kana}</div>
             {(vis.full_name === 'public' || staffAuthed) && child.full_name && (
-              <div className="text-xs text-[#7A8E80] mt-1">🪪 {child.full_name}</div>
+              <div className="text-xs text-[#7A8E80] mt-1 flex items-center gap-1"><CardIcon className="w-3 h-3" />{child.full_name}</div>
             )}
             <div className="flex gap-2 mt-2 flex-wrap">
               <span className="text-xs bg-[#E6F4EC] text-[#1A6640] px-2 py-1 rounded-full font-bold">{child.age}</span>
               {child.blood_type && <span className="text-xs bg-[#EBF0FA] text-[#1A50A0] px-2 py-1 rounded-full font-bold">血液型 {child.blood_type}</span>}
-              {child.has_epipen && <span className="text-xs bg-[#FCEAEA] text-[#B83030] px-2 py-1 rounded-full font-bold">💉 エピペン所持</span>}
+              {child.has_epipen && <span className="text-xs bg-[#FCEAEA] text-[#B83030] px-2 py-1 rounded-full font-bold flex items-center gap-1"><SyringeIcon className="w-3 h-3" />エピペン所持</span>}
             </div>
           </div>
         </div>
@@ -275,7 +280,7 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         {(vis.allergies === 'public' || staffAuthed) && child.allergies && child.allergies.length > 0 && (
           <div className="bg-white rounded-2xl shadow-sm border border-[#E0EAE2] mb-4 overflow-hidden">
             <div className="px-4 py-3 bg-[#FCEAEA] border-b border-[#E8AAAA]">
-              <span className="text-xs font-black text-[#B83030] uppercase tracking-widest">⚠️ アレルギー情報</span>
+              <span className="text-xs font-black text-[#B83030] uppercase tracking-widest flex items-center gap-1.5"><WarningIcon className="w-3.5 h-3.5" />アレルギー情報</span>
             </div>
             {child.allergies.map((a, i) => (
               <div key={a.id} className={`p-4 ${i < child.allergies.length - 1 ? 'border-b border-[#E0EAE2]' : ''}`}>
@@ -293,7 +298,7 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         {(vis.conditions === 'public' || staffAuthed) && child.conditions && child.conditions.length > 0 && (
           <div className="bg-white rounded-2xl shadow-sm border border-[#E0EAE2] mb-4 overflow-hidden">
             <div className="px-4 py-3 bg-[#EBF0FA] border-b border-[#A0BCE8]">
-              <span className="text-xs font-black text-[#1A50A0] uppercase tracking-widest">🫀 持病・既往歴</span>
+              <span className="text-xs font-black text-[#1A50A0] uppercase tracking-widest flex items-center gap-1.5"><HeartIcon className="w-3.5 h-3.5" />持病・既往歴</span>
             </div>
             {child.conditions.map((c, i) => (
               <div key={c.id} className={`p-4 ${i < child.conditions.length - 1 ? 'border-b border-[#E0EAE2]' : ''}`}>
@@ -307,14 +312,14 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         {/* エピペン */}
         <div className="bg-white rounded-2xl shadow-sm border border-[#E0EAE2] mb-4 overflow-hidden">
           <div className="px-4 py-3 bg-[#FCEAEA] border-b border-[#E8AAAA]">
-            <span className="text-xs font-black text-[#B83030] uppercase tracking-widest">💉 エピペン</span>
+            <span className="text-xs font-black text-[#B83030] uppercase tracking-widest flex items-center gap-1.5"><SyringeIcon className="w-3.5 h-3.5" />エピペン</span>
           </div>
           <div className="p-4 flex items-center gap-3 flex-wrap">
             <span className={`font-bold px-4 py-2 rounded-xl ${child.has_epipen ? 'bg-[#FCEAEA] text-[#B83030]' : 'bg-[#F2F4F2] text-[#7A8E80]'}`}>
-              {child.has_epipen ? '✓ 所持あり' : '所持なし'}
+              {child.has_epipen ? <span className="flex items-center gap-1"><CheckMarkIcon className="w-3.5 h-3.5" />所持あり</span> : '所持なし'}
             </span>
             {(vis.epipen_location === 'public' || staffAuthed) && child.has_epipen && child.epipen_location && (
-              <span className="text-sm text-[#7A8E80]">📍 {child.epipen_location}</span>
+              <span className="text-sm text-[#7A8E80] flex items-center gap-1"><PinIcon className="w-3.5 h-3.5" />{child.epipen_location}</span>
             )}
           </div>
         </div>
@@ -323,7 +328,7 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         {(vis.birthdate === 'public' || staffAuthed) && child.birthdate && (
           <div className="bg-white rounded-2xl shadow-sm border border-[#E0EAE2] mb-4 overflow-hidden">
             <div className="px-4 py-3 bg-[#F4F7F5] border-b border-[#E0EAE2]">
-              <span className="text-xs font-black text-[#5A6E62] uppercase tracking-widest">🎂 生年月日</span>
+              <span className="text-xs font-black text-[#5A6E62] uppercase tracking-widest flex items-center gap-1.5"><CalendarIcon className="w-3.5 h-3.5" />生年月日</span>
             </div>
             <div className="p-4 font-bold text-[#0E1A12]">
               {new Date(child.birthdate).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' })}
@@ -335,12 +340,12 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         {(vis.medications === 'public' || staffAuthed) && child.medications && child.medications.length > 0 && (
           <div className="bg-white rounded-2xl shadow-sm border border-[#E0EAE2] mb-4 overflow-hidden">
             <div className="px-4 py-3 bg-[#FDF5E4] border-b border-[#E8C880]">
-              <span className="text-xs font-black text-[#926010] uppercase tracking-widest">💊 持薬・医療器具</span>
+              <span className="text-xs font-black text-[#926010] uppercase tracking-widest flex items-center gap-1.5"><PillIcon className="w-3.5 h-3.5" />持薬・医療器具</span>
             </div>
             {child.medications.map((m, i) => (
               <div key={m.id} className={`p-4 ${i < child.medications.length - 1 ? 'border-b border-[#E0EAE2]' : ''}`}>
                 <div className="font-bold text-[#0E1A12] mb-1">{m.name}</div>
-                <div className="text-sm text-[#7A8E80]">📍 {m.location}</div>
+                <div className="text-sm text-[#7A8E80] flex items-center gap-1"><PinIcon className="w-3.5 h-3.5" />{m.location}</div>
                 <div className="text-sm text-[#7A8E80]">{m.dosage}</div>
               </div>
             ))}
@@ -351,7 +356,7 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         {(vis.emergency_contacts === 'public' || staffAuthed) && child.emergency_contacts && child.emergency_contacts.length > 0 && (
           <div className="bg-white rounded-2xl shadow-sm border border-[#E0EAE2] mb-4 overflow-hidden">
             <div className="px-4 py-3 bg-[#E6F4EC] border-b border-[#B8D9C8]">
-              <span className="text-xs font-black text-[#1A6640] uppercase tracking-widest">📞 緊急連絡先</span>
+              <span className="text-xs font-black text-[#1A6640] uppercase tracking-widest flex items-center gap-1.5"><CallIcon className="w-3.5 h-3.5" />緊急連絡先</span>
             </div>
             {child.emergency_contacts.map((c, i) => (
               <div key={c.id} className={`p-4 ${i < child.emergency_contacts.length - 1 ? 'border-b border-[#E0EAE2]' : ''}`}>
@@ -360,8 +365,8 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
                     <div className="font-bold text-[#0E1A12]">{c.label}</div>
                     <div className="text-xs text-[#7A8E80]">{c.relation}</div>
                   </div>
-                  <a href={`tel:${c.phone.replace(/-/g, '')}`} className="bg-[#E6F4EC] text-[#1A6640] px-4 py-2 rounded-xl font-bold text-sm">
-                    📞 電話をかける
+                  <a href={`tel:${c.phone.replace(/-/g, '')}`} className="flex items-center gap-1.5 bg-[#E6F4EC] text-[#1A6640] px-4 py-2 rounded-xl font-bold text-sm">
+                    <CallIcon className="w-3.5 h-3.5" />電話をかける
                   </a>
                 </div>
               </div>
@@ -373,7 +378,7 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         {(vis.doctors === 'public' || staffAuthed) && child.doctors && child.doctors.length > 0 && (
           <div className="bg-white rounded-2xl shadow-sm border border-[#E0EAE2] mb-4 overflow-hidden">
             <div className="px-4 py-3 bg-[#EBF0FA] border-b border-[#A0BCE8]">
-              <span className="text-xs font-black text-[#1A50A0] uppercase tracking-widest">🏥 かかりつけ医</span>
+              <span className="text-xs font-black text-[#1A50A0] uppercase tracking-widest flex items-center gap-1.5"><HospitalIcon className="w-3.5 h-3.5" />かかりつけ医</span>
             </div>
             {child.doctors.map((d, i) => (
               <div key={d.id} className={`p-4 ${i < child.doctors.length - 1 ? 'border-b border-[#E0EAE2]' : ''}`}>
@@ -381,8 +386,8 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
                 <div className="text-sm text-[#7A8E80]">{d.address}</div>
                 <div className="text-sm text-[#7A8E80]">{d.note}</div>
                 {d.phone && (
-                  <a href={`tel:${d.phone.replace(/-/g, '')}`} className="inline-block mt-2 bg-[#EBF0FA] text-[#1A50A0] px-4 py-2 rounded-xl font-bold text-sm">
-                    📞 {d.phone}
+                  <a href={`tel:${d.phone.replace(/-/g, '')}`} className="inline-flex items-center gap-1.5 mt-2 bg-[#EBF0FA] text-[#1A50A0] px-4 py-2 rounded-xl font-bold text-sm">
+                    <CallIcon className="w-3.5 h-3.5" />{d.phone}
                   </a>
                 )}
               </div>
@@ -394,7 +399,7 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         {(vis.note === 'public' || staffAuthed) && child.note && (
           <div className="bg-white rounded-2xl shadow-sm border border-[#E0EAE2] mb-4 overflow-hidden">
             <div className="px-4 py-3 bg-[#F4F7F5] border-b border-[#E0EAE2]">
-              <span className="text-xs font-black text-[#5A6E62] uppercase tracking-widest">📝 備考</span>
+              <span className="text-xs font-black text-[#5A6E62] uppercase tracking-widest flex items-center gap-1.5"><NoteIcon className="w-3.5 h-3.5" />備考</span>
             </div>
             <div className="p-4 text-sm text-[#0E1A12] whitespace-pre-wrap">{child.note}</div>
           </div>
@@ -404,12 +409,12 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         {nurseryPhone && (
           <div className="bg-white rounded-2xl shadow-sm border border-[#E0EAE2] mb-4 overflow-hidden">
             <div className="px-4 py-3 bg-[#E6F4EC] border-b border-[#B8D9C8]">
-              <span className="text-xs font-black text-[#1A6640] uppercase tracking-widest">🏫 在籍施設</span>
+              <span className="text-xs font-black text-[#1A6640] uppercase tracking-widest flex items-center gap-1.5"><SchoolIcon className="w-3.5 h-3.5" />在籍施設</span>
             </div>
             <div className="p-4 flex items-center justify-between flex-wrap gap-2">
               <div className="text-xs text-[#7A8E80]">在籍している施設の連絡先です</div>
-              <a href={`tel:${nurseryPhone.phone.replace(/-/g, '')}`} className="bg-[#E6F4EC] text-[#1A6640] px-4 py-2 rounded-xl font-bold text-sm">
-                📞 {nurseryPhone.phone}
+              <a href={`tel:${nurseryPhone.phone.replace(/-/g, '')}`} className="flex items-center gap-1.5 bg-[#E6F4EC] text-[#1A6640] px-4 py-2 rounded-xl font-bold text-sm">
+                <CallIcon className="w-3.5 h-3.5" />{nurseryPhone.phone}
               </a>
             </div>
           </div>
@@ -418,12 +423,12 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         {/* スタッフ認証ボタン（未認証の場合） */}
         {!staffAuthed && child.nursery_id && hasLockedContent && (
           <div className="bg-white rounded-2xl p-5 border border-[#E0EAE2] shadow-sm mb-4">
-            <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-2">🧑‍💼 スタッフの方へ</div>
+            <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-2 flex items-center gap-1.5"><BriefcaseIcon className="w-3.5 h-3.5" />スタッフの方へ</div>
             <div className="text-sm text-[#7A8E80] mb-4 leading-relaxed">
               緊急連絡先・持薬などの詳細情報を確認するには、スタッフ用NFCタグが必要です。
             </div>
             <div className="bg-[#E6F4EC] rounded-xl p-4 text-center border border-[#B8D9C8]">
-              <div className="text-2xl mb-2">🏷️</div>
+              <TagIcon className="w-6 h-6 mx-auto mb-2 text-[#1A6640]" />
               <div className="font-bold text-[#1A6640] text-sm">スタッフ用NFCタグをスマホにかざしてください</div>
               <div className="text-xs text-[#7A8E80] mt-1">かざすとPIN入力画面が開きます</div>
             </div>
@@ -434,7 +439,7 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
         <div className={`rounded-2xl p-5 border mb-4 ${notifyState === 'done' ? 'bg-[#E6F4EC] border-[#C2D4C6]' : 'bg-[#FCEAEA] border-[#E8AAAA]'}`}>
           {notifyState === 'done' ? (
             <div className="text-center">
-              <div className="text-4xl mb-2">✅</div>
+              <CheckIcon className="w-9 h-9 mx-auto mb-2 text-[#1A6640]" />
               <div className="font-black text-[#1A6640]">保護者へ通知しました</div>
               <div className="text-sm text-[#7A8E80] mt-1">ご協力ありがとうございました</div>
             </div>
@@ -457,8 +462,8 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
           ) : (
             <div className="text-center">
               <div className="text-sm font-bold text-[#B83030] mb-3">この子が危険な状況ですか？</div>
-              <button onClick={() => setNotifyState('confirm')} disabled={notifyState === 'sending'} className="w-full bg-[#B83030] text-white py-4 rounded-xl font-black text-lg">
-                🚨 緊急通知を保護者に送る
+              <button onClick={() => setNotifyState('confirm')} disabled={notifyState === 'sending'} className="w-full flex items-center justify-center gap-2 bg-[#B83030] text-white py-4 rounded-xl font-black text-lg">
+                <WarningIcon className="w-5 h-5" />緊急通知を保護者に送る
               </button>
               <div className="text-xs text-[#7A8E80] mt-2">電話番号など個人情報は表示されません</div>
             </div>

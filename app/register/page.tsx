@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
+import { TagIcon, CheckIcon, CheckMarkIcon, SchoolIcon, UsersIcon } from '@/app/components/icons'
 
 type Group = { id: string; name: string }
 
@@ -186,7 +187,7 @@ function RegisterContent() {
 
   if (alreadyLinked) return (
     <main className="min-h-screen bg-[#F4F7F5] flex flex-col items-center justify-center p-8 text-center">
-      <div className="text-5xl mb-4">✅</div>
+      <CheckIcon className="w-11 h-11 mx-auto mb-4 text-[#1A6640]" />
       <div className="font-black text-xl text-[#0E1A12] mb-2">このタグは登録済みです</div>
       <div className="text-sm text-[#7A8E80] mb-6">このおまもりタグは既に設定が完了しています。二重登録を防ぐため、新しい登録はできません。</div>
       <Link href="/dashboard" className="bg-[#1A6640] text-white px-6 py-3 rounded-2xl font-bold text-sm">ダッシュボードへ</Link>
@@ -202,7 +203,7 @@ function RegisterContent() {
         </div>
 
         <div className="bg-[#E6F4EC] border border-[#B8D9C8] rounded-2xl px-4 py-3 mb-4 flex items-start gap-2">
-          <span className="text-lg flex-shrink-0">🏷️</span>
+          <TagIcon className="w-5 h-5 flex-shrink-0 text-[#1A6640]" />
           <div className="text-sm text-[#1A6640] leading-relaxed">
             このタグをどのお子様に紐づけますか？すでに登録済みのお子様に紐づけるか、新しくお子様を登録できます。
           </div>
@@ -247,7 +248,7 @@ function RegisterContent() {
 
         {tagId && (
           <div className="bg-[#E6F4EC] border border-[#B8D9C8] rounded-2xl px-4 py-3 mb-4 flex items-start gap-2">
-            <span className="text-lg flex-shrink-0">🏷️</span>
+            <TagIcon className="w-5 h-5 flex-shrink-0 text-[#1A6640]" />
             <div className="text-sm text-[#1A6640] leading-relaxed">
               おまもりタグの初期設定です。下の情報を入力して「登録する」を押すと、このタグで使えるようになります。
             </div>
@@ -272,7 +273,7 @@ function RegisterContent() {
 
         {/* 施設コード */}
         <div className="bg-white rounded-2xl p-5 border border-[#E0EAE2] shadow-sm mb-4">
-          <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-3">🏫 施設との紐づけ（任意）</div>
+          <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-3 flex items-center gap-1.5"><SchoolIcon className="w-3.5 h-3.5" />施設との紐づけ（任意）</div>
           <div className="text-sm text-[#7A8E80] mb-3">施設から配布された施設コードを入力してください。</div>
           <div className="flex gap-2">
             <input value={nurseryCode} onChange={e => setNurseryCode(e.target.value)}
@@ -283,7 +284,7 @@ function RegisterContent() {
           {nurseryError && <div className="text-xs text-[#B83030] mt-2">{nurseryError}</div>}
           {nurseryName && (
             <div className="mt-3 bg-[#E6F4EC] rounded-xl px-4 py-3 flex items-center gap-2">
-              <span className="text-lg">✅</span>
+              <CheckIcon className="w-5 h-5 text-[#1A6640] flex-shrink-0" />
               <div>
                 <div className="font-bold text-[#1A6640] text-sm">{nurseryName}</div>
                 <div className="text-xs text-[#7A8E80]">施設コードが確認できました</div>
@@ -295,7 +296,7 @@ function RegisterContent() {
         {/* グループ選択（園が確認された場合のみ表示） */}
         {nurseryName && (
           <div className="bg-white rounded-2xl p-5 border border-[#E0EAE2] shadow-sm mb-4">
-            <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-3">👥 グループ（任意）</div>
+            <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-3 flex items-center gap-1.5"><UsersIcon className="w-3.5 h-3.5" />グループ（任意）</div>
             {groups.length === 0 ? (
               <div className="text-sm text-[#7A8E80]">この園にはグループが設定されていません</div>
             ) : (
@@ -308,7 +309,7 @@ function RegisterContent() {
                         className={`w-5 h-5 rounded-lg border-2 flex items-center justify-center transition-all flex-shrink-0 ${selectedGroupIds.includes(g.id) ? 'bg-[#1A6640] border-[#1A6640]' : 'bg-white border-[#E0EAE2]'}`}
                         onClick={() => toggleGroup(g.id)}
                       >
-                        {selectedGroupIds.includes(g.id) && <span className="text-white text-xs font-black">✓</span>}
+                        {selectedGroupIds.includes(g.id) && <CheckMarkIcon className="w-3 h-3 text-white" />}
                       </div>
                       <span className="text-sm font-bold text-[#0E1A12]">{g.name}</span>
                       <input type="checkbox" className="sr-only" checked={selectedGroupIds.includes(g.id)} onChange={() => toggleGroup(g.id)} />
@@ -331,7 +332,7 @@ function RegisterContent() {
                 className="sr-only"
               />
               <div className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ${agreed ? 'bg-[#1A6640] border-[#1A6640]' : 'bg-white border-[#E0EAE2]'}`}>
-                {agreed && <span className="text-white text-xs font-black">✓</span>}
+                {agreed && <CheckMarkIcon className="w-3.5 h-3.5 text-white" />}
               </div>
             </div>
             <div className="text-sm text-[#3A4A3E] leading-relaxed">

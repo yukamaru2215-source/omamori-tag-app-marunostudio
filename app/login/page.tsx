@@ -3,6 +3,7 @@
 import { Suspense, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { KeyIcon, MailIcon, LockIcon, InboxIcon } from '@/app/components/icons'
 
 type Mode = 'select' | 'signin' | 'signup' | 'reset'
 
@@ -93,7 +94,7 @@ function LoginContent() {
     <main className="min-h-screen bg-[#F4F7F5] flex flex-col items-center justify-center p-8">
       <div className="max-w-md w-full">
         <div className="text-center mb-10">
-          <div className="text-5xl mb-4">🔑</div>
+          <KeyIcon className="w-11 h-11 mx-auto mb-4 text-[#1A6640]" />
           <h1 className="text-2xl font-black text-[#0E1A12] mb-2">保護者ログイン</h1>
           <p className="text-sm text-[#7A8E80]">ログイン方法を選択してください</p>
         </div>
@@ -114,21 +115,21 @@ function LoginContent() {
 
           <button
             onClick={() => setMode('signin')}
-            className="w-full bg-[#1A6640] text-white py-4 rounded-2xl font-bold text-base"
+            className="w-full bg-[#1A6640] text-white py-4 rounded-2xl font-bold text-base flex items-center justify-center gap-2"
           >
-            📧 メールアドレスでログイン
+            <MailIcon className="w-[18px] h-[18px]" />メールアドレスでログイン
           </button>
 
           <button
             onClick={() => setMode('signup')}
-            className="w-full bg-white border border-[#E0EAE2] text-[#1A6640] py-4 rounded-2xl font-bold text-base"
+            className="w-full bg-white border border-[#E0EAE2] text-[#1A6640] py-4 rounded-2xl font-bold text-base flex items-center justify-center gap-2"
           >
-            ✉️ 新規登録（メール）
+            <MailIcon className="w-[18px] h-[18px]" />新規登録（メール）
           </button>
         </div>
 
-        <p className="text-center text-xs text-[#7A8E80] mt-6">
-          🔒 SSL暗号化通信で安全に管理されます
+        <p className="text-center text-xs text-[#7A8E80] mt-6 flex items-center justify-center gap-1.5">
+          <LockIcon className="w-3.5 h-3.5" />SSL暗号化通信で安全に管理されます
         </p>
       </div>
     </main>
@@ -138,7 +139,7 @@ function LoginContent() {
   if (done) return (
     <main className="min-h-screen bg-[#F4F7F5] flex flex-col items-center justify-center p-8">
       <div className="max-w-md w-full text-center">
-        <div className="text-5xl mb-4">📬</div>
+        <InboxIcon className="w-11 h-11 mx-auto mb-4 text-[#1A6640]" />
         <div className="font-black text-xl text-[#0E1A12] mb-3">メールを送信しました</div>
         <div className="text-sm text-[#7A8E80] leading-relaxed mb-6">{done}</div>
         <button onClick={() => { setDone(''); setMode('select') }} className="text-sm text-[#1A6640] font-bold">← ログイン画面に戻る</button>
@@ -158,7 +159,7 @@ function LoginContent() {
     <main className="min-h-screen bg-[#F4F7F5] flex flex-col items-center justify-center p-8">
       <div className="max-w-md w-full">
         <div className="text-center mb-8">
-          <div className="text-4xl mb-3">{mode === 'reset' ? '🔑' : '📧'}</div>
+          <div className="mb-3 flex justify-center">{mode === 'reset' ? <KeyIcon className="w-8 h-8 text-[#1A6640]" /> : <MailIcon className="w-8 h-8 text-[#1A6640]" />}</div>
           <h1 className="text-xl font-black text-[#0E1A12]">{titles[mode]}</h1>
         </div>
 

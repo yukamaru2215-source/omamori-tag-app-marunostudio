@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
+import { TagIcon, PhoneIcon, ClipboardIcon, InboxIcon, BookIcon, QuestionIcon, CoinIcon } from '@/app/components/icons'
 
 export default function Home() {
   const [loggedIn, setLoggedIn] = useState(false)
@@ -42,17 +43,17 @@ export default function Home() {
           {/* 3ステップ */}
           <div className="flex items-center justify-between mb-10 px-2">
             <div className="flex flex-col items-center gap-2 flex-1">
-              <div className="w-14 h-14 rounded-2xl bg-white border border-[#E0EAE2] shadow-sm flex items-center justify-center text-2xl">🏷️</div>
+              <div className="w-14 h-14 rounded-2xl bg-white border border-[#E0EAE2] shadow-sm flex items-center justify-center"><TagIcon className="w-6 h-6 text-[#1A6640]" /></div>
               <div className="text-xs font-bold text-[#5A6E62] text-center">タグに情報を登録</div>
             </div>
             <div className="text-[#B8D9C8] text-xl">→</div>
             <div className="flex flex-col items-center gap-2 flex-1">
-              <div className="w-14 h-14 rounded-2xl bg-white border border-[#E0EAE2] shadow-sm flex items-center justify-center text-2xl">📱</div>
+              <div className="w-14 h-14 rounded-2xl bg-white border border-[#E0EAE2] shadow-sm flex items-center justify-center"><PhoneIcon className="w-6 h-6 text-[#1A6640]" /></div>
               <div className="text-xs font-bold text-[#5A6E62] text-center">スマホをかざす</div>
             </div>
             <div className="text-[#B8D9C8] text-xl">→</div>
             <div className="flex flex-col items-center gap-2 flex-1">
-              <div className="w-14 h-14 rounded-2xl bg-white border border-[#E0EAE2] shadow-sm flex items-center justify-center text-2xl">📋</div>
+              <div className="w-14 h-14 rounded-2xl bg-white border border-[#E0EAE2] shadow-sm flex items-center justify-center"><ClipboardIcon className="w-6 h-6 text-[#1A6640]" /></div>
               <div className="text-xs font-bold text-[#5A6E62] text-center">情報がすぐ見える</div>
             </div>
           </div>
@@ -77,28 +78,28 @@ export default function Home() {
             {loggedIn && (
               <Link
                 href="/inbox"
-                className="text-center py-3 rounded-2xl font-bold text-sm text-[#1A6640] border border-[#B8D9C8] bg-white"
+                className="flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm text-[#1A6640] border border-[#B8D9C8] bg-white"
               >
-                📬 受信BOX
+                <InboxIcon className="w-4 h-4" />受信BOX
               </Link>
             )}
             <Link
               href="/guide"
-              className="text-center py-3 rounded-2xl font-bold text-sm text-[#1A6640] border border-[#B8D9C8] bg-white"
+              className="flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm text-[#1A6640] border border-[#B8D9C8] bg-white"
             >
-              📘 個人利用の方向け使い方ガイド
+              <BookIcon className="w-4 h-4" />個人利用の方向け使い方ガイド
             </Link>
             <Link
               href="/faq"
-              className="text-center py-3 rounded-2xl font-bold text-sm text-[#1A6640] border border-[#B8D9C8] bg-white"
+              className="flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm text-[#1A6640] border border-[#B8D9C8] bg-white"
             >
-              ❓ よくある質問
+              <QuestionIcon className="w-4 h-4" />よくある質問
             </Link>
             <Link
               href="/pricing"
-              className="text-center py-3 rounded-2xl font-bold text-sm text-[#1A6640] border border-[#B8D9C8] bg-white"
+              className="flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm text-[#1A6640] border border-[#B8D9C8] bg-white"
             >
-              💴 料金表
+              <CoinIcon className="w-4 h-4" />料金表
             </Link>
           </div>
         </div>

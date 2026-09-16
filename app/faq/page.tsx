@@ -2,10 +2,12 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { PhoneIcon, LockIcon, WarningIcon, TagIcon } from '@/app/components/icons'
 
 const FAQS = [
   {
-    category: '📱 基本的な使い方',
+    category: '基本的な使い方',
+    icon: PhoneIcon,
     items: [
       {
         q: 'NFCってなんですか？特別なアプリは必要ですか？',
@@ -26,7 +28,8 @@ const FAQS = [
     ],
   },
   {
-    category: '🔒 安全・プライバシー',
+    category: '安全・プライバシー',
+    icon: LockIcon,
     items: [
       {
         q: '誰でも情報を見られますか？',
@@ -51,7 +54,8 @@ const FAQS = [
     ],
   },
   {
-    category: '🚨 緊急時・トラブル',
+    category: '緊急時・トラブル',
+    icon: WarningIcon,
     items: [
       {
         q: 'タグが読み取れないときはどうすればいいですか？',
@@ -68,7 +72,8 @@ const FAQS = [
     ],
   },
   {
-    category: '🏷️ 製品・料金',
+    category: '製品・料金',
+    icon: TagIcon,
     items: [
       {
         q: 'タグはどこで買えますか？',
@@ -104,7 +109,7 @@ export default function FaqPage() {
         <div className="space-y-5">
           {FAQS.map(section => (
             <div key={section.category}>
-              <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-2">{section.category}</div>
+              <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-2 flex items-center gap-1.5"><section.icon className="w-3.5 h-3.5" />{section.category}</div>
               <div className="bg-white rounded-2xl border border-[#E0EAE2] shadow-sm overflow-hidden">
                 {section.items.map((item, i) => {
                   const key = `${section.category}-${i}`

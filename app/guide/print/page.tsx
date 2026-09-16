@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Zen_Maru_Gothic, Noto_Sans_JP } from 'next/font/google'
-import { TagIcon, PrinterIcon } from '../icons'
+import { TagIcon, PrinterIcon } from '../../components/icons'
 
 const zenMaru = Zen_Maru_Gothic({ weight: '900', variable: '--font-zen-maru' })
 const notoSansJP = Noto_Sans_JP({ weight: ['400', '700', '900'], variable: '--font-noto-sans-jp' })

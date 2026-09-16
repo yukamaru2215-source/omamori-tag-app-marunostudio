@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { MailIcon } from '@/app/components/icons'
 
 export default function PricingPage() {
   return (
@@ -80,7 +81,7 @@ export default function PricingPage() {
           <div className="text-sm font-black text-[#0E1A12] mb-1">導入のご相談・お見積り</div>
           <div className="text-xs text-[#7A8E80] mb-3">園の規模や状況に応じてご提案いたします。</div>
           <div className="flex items-center gap-2">
-            <span className="text-base">✉️</span>
+            <MailIcon className="w-4 h-4 text-[#1A6640]" />
             <span className="font-mono font-bold text-[#1A6640] text-sm">info@marunostudio.com</span>
           </div>
           <div className="text-xs text-[#7A8E80] mt-1">担当者より2営業日以内にご返信いたします。</div>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Zen_Maru_Gothic, Noto_Sans_JP } from 'next/font/google'
-import { TagIcon, KeyIcon, NoteIcon, PhoneIcon, BulbIcon, WarningIcon, CheckIcon, LockIcon, ChatIcon, PrinterIcon } from './icons'
+import { TagIcon, KeyIcon, NoteIcon, PhoneIcon, BulbIcon, WarningIcon, CheckIcon, LockIcon, ChatIcon, PrinterIcon } from '../components/icons'
 
 const zenMaru = Zen_Maru_Gothic({
   weight: '900',

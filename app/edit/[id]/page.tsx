@@ -4,6 +4,7 @@ import { use, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { Allergy, Condition, Medication, EmergencyContact, Doctor, FieldVisibility, DEFAULT_FIELD_VISIBILITY } from '@/lib/types'
+import { UnlockIcon, LockIcon, WarningIcon, SyringeIcon, HeartIcon, PillIcon, CallIcon, HospitalIcon, UsersIcon, SchoolIcon, TrashIcon, CheckMarkIcon } from '@/app/components/icons'
 
 type Group = { id: string; name: string }
 
@@ -125,9 +126,10 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
       <button
         type="button"
         onClick={() => toggleVisibility(field)}
-        className={`flex-shrink-0 px-2.5 py-1 rounded-full font-bold text-xs ${isPublic ? 'bg-[#E6F4EC] text-[#1A6640] border border-[#B8D9C8]' : 'bg-[#FDF5E4] text-[#926010] border border-[#E8C880]'}`}
+        className={`flex-shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full font-bold text-xs ${isPublic ? 'bg-[#E6F4EC] text-[#1A6640] border border-[#B8D9C8]' : 'bg-[#FDF5E4] text-[#926010] border border-[#E8C880]'}`}
       >
-        {isPublic ? '🔓 公開' : nurseryId ? '🔒 鍵付き' : '🔒 非表示'}
+        {isPublic ? <UnlockIcon className="w-3 h-3" /> : <LockIcon className="w-3 h-3" />}
+        {isPublic ? '公開' : nurseryId ? '鍵付き' : '非表示'}
       </button>
     )
   }
@@ -222,8 +224,8 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
   const SaveBtn = ({ tabName }: { tabName: string }) => (
     <div className="fixed bottom-0 left-0 right-0 p-4 bg-[#F4F7F5] border-t border-[#E0EAE2]">
       <div className="max-w-md mx-auto">
-        <button onClick={() => handleSave(tabName)} className={"w-full py-4 rounded-2xl font-black text-lg text-white " + (savedTab === tabName ? 'bg-[#238C56]' : 'bg-[#1A6640]')}>
-          {savedTab === tabName ? '✓ 保存しました' : '変更を保存する'}
+        <button onClick={() => handleSave(tabName)} className={"w-full py-4 rounded-2xl font-black text-lg text-white flex items-center justify-center gap-2 " + (savedTab === tabName ? 'bg-[#238C56]' : 'bg-[#1A6640]')}>
+          {savedTab === tabName ? <><CheckMarkIcon className="w-5 h-5" />保存しました</> : '変更を保存する'}
         </button>
       </div>
     </div>
@@ -245,12 +247,14 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
           ))}
         </div>
 
-        <div className="text-xs text-[#7A8E80] mb-3 leading-relaxed">
-          各項目の🔓/🔒ボタンで、その項目を{nurseryId ? 'スタッフ認証をした人だけに見せる（鍵付き）' : '誰にも表示しない（非表示）'}か選べます。押すとすぐに反映されます。
+        <div className="text-xs text-[#7A8E80] mb-3 leading-relaxed flex items-start gap-1.5">
+          <span className="flex items-center gap-0.5 flex-shrink-0"><UnlockIcon className="w-3 h-3" />/<LockIcon className="w-3 h-3" /></span>
+          <span>ボタンで、その項目を{nurseryId ? 'スタッフ認証をした人だけに見せる（鍵付き）' : '誰にも表示しない（非表示）'}か選べます。押すとすぐに反映されます。</span>
         </div>
 
-        <div className="bg-[#FDF5E4] rounded-xl px-4 py-3 border border-[#E8C880] mb-4 text-xs text-[#926010] leading-relaxed">
-          <span className="font-bold">⚠️ ご確認ください：</span>登録情報（古い情報・誤った情報を含む）の最新性・正確性はお客様（保護者）が管理・更新するものとします。これらによるトラブルについて運営者は一切の責任を負いません。また、ネットワーク障害等により緊急時に閲覧できない場合があることをご了承ください。
+        <div className="bg-[#FDF5E4] rounded-xl px-4 py-3 border border-[#E8C880] mb-4 text-xs text-[#926010] leading-relaxed flex items-start gap-1.5">
+          <WarningIcon className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
+          <span><span className="font-bold">ご確認ください：</span>登録情報（古い情報・誤った情報を含む）の最新性・正確性はお客様（保護者）が管理・更新するものとします。これらによるトラブルについて運営者は一切の責任を負いません。また、ネットワーク障害等により緊急時に閲覧できない場合があることをご了承ください。</span>
         </div>
 
         {tab === 'basic' && (
@@ -292,7 +296,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
             <div>
               <label className="block text-xs font-black text-[#7A8E80] mb-2">エピペン所持</label>
               <div className="flex gap-2">
-                <button onClick={() => setForm({ ...form, has_epipen: true })} className={"flex-1 py-3 rounded-xl font-bold text-sm " + (form.has_epipen ? 'bg-[#FCEAEA] text-[#B83030] border-2 border-[#B83030]' : 'bg-[#F4F7F5] text-[#7A8E80] border border-[#E0EAE2]')}>💉 あり</button>
+                <button onClick={() => setForm({ ...form, has_epipen: true })} className={"flex-1 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-1.5 " + (form.has_epipen ? 'bg-[#FCEAEA] text-[#B83030] border-2 border-[#B83030]' : 'bg-[#F4F7F5] text-[#7A8E80] border border-[#E0EAE2]')}><SyringeIcon className="w-4 h-4" />あり</button>
                 <button onClick={() => setForm({ ...form, has_epipen: false })} className={"flex-1 py-3 rounded-xl font-bold text-sm " + (!form.has_epipen ? 'bg-[#E6F4EC] text-[#1A6640] border-2 border-[#1A6640]' : 'bg-[#F4F7F5] text-[#7A8E80] border border-[#E0EAE2]')}>なし</button>
               </div>
             </div>
@@ -323,8 +327,8 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
             <div className={`rounded-xl p-4 border ${form.is_lost ? 'bg-[#FCEAEA] border-[#E8AAAA]' : 'bg-[#F4F7F5] border-[#E0EAE2]'}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1">
-                  <div className={`text-sm font-black mb-1 ${form.is_lost ? 'text-[#B83030]' : 'text-[#5A6E62]'}`}>
-                    🔒 紛失モード
+                  <div className={`text-sm font-black mb-1 flex items-center gap-1.5 ${form.is_lost ? 'text-[#B83030]' : 'text-[#5A6E62]'}`}>
+                    <LockIcon className="w-4 h-4" />紛失モード
                   </div>
                   <div className="text-xs text-[#7A8E80] leading-relaxed">
                     ONにする
@@ -353,7 +357,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
         {tab === 'allergy' && (
           <div className="space-y-3">
             <div className="flex items-center justify-between bg-white rounded-2xl px-4 py-3 border border-[#E0EAE2] shadow-sm">
-              <span className="text-xs font-black text-[#7A8E80] uppercase tracking-widest">⚠️ アレルギー情報</span>
+              <span className="text-xs font-black text-[#7A8E80] uppercase tracking-widest flex items-center gap-1.5"><WarningIcon className="w-3.5 h-3.5" />アレルギー情報</span>
               {visibilityBadge('allergies')}
             </div>
             {allergies.map(a => (
@@ -375,7 +379,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
         {tab === 'condition' && (
           <div className="space-y-3">
             <div className="flex items-center justify-between bg-white rounded-2xl px-4 py-3 border border-[#E0EAE2] shadow-sm">
-              <span className="text-xs font-black text-[#7A8E80] uppercase tracking-widest">🫀 持病・既往歴</span>
+              <span className="text-xs font-black text-[#7A8E80] uppercase tracking-widest flex items-center gap-1.5"><HeartIcon className="w-3.5 h-3.5" />持病・既往歴</span>
               {visibilityBadge('conditions')}
             </div>
             {conditions.map(c => (
@@ -394,7 +398,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
         {tab === 'medication' && (
           <div className="space-y-3">
             <div className="flex items-center justify-between bg-white rounded-2xl px-4 py-3 border border-[#E0EAE2] shadow-sm">
-              <span className="text-xs font-black text-[#7A8E80] uppercase tracking-widest">💊 持薬・医療器具</span>
+              <span className="text-xs font-black text-[#7A8E80] uppercase tracking-widest flex items-center gap-1.5"><PillIcon className="w-3.5 h-3.5" />持薬・医療器具</span>
               {visibilityBadge('medications')}
             </div>
             {medications.map(m => (
@@ -414,7 +418,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
         {tab === 'contact' && (
           <div className="space-y-3">
             <div className="flex items-center justify-between bg-white rounded-2xl px-4 py-3 border border-[#E0EAE2] shadow-sm">
-              <span className="text-xs font-black text-[#7A8E80] uppercase tracking-widest">📞 緊急連絡先</span>
+              <span className="text-xs font-black text-[#7A8E80] uppercase tracking-widest flex items-center gap-1.5"><CallIcon className="w-3.5 h-3.5" />緊急連絡先</span>
               {visibilityBadge('emergency_contacts')}
             </div>
             {contacts.map(c => (
@@ -434,7 +438,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
         {tab === 'doctor' && (
           <div className="space-y-3">
             <div className="flex items-center justify-between bg-white rounded-2xl px-4 py-3 border border-[#E0EAE2] shadow-sm">
-              <span className="text-xs font-black text-[#7A8E80] uppercase tracking-widest">🏥 かかりつけ医</span>
+              <span className="text-xs font-black text-[#7A8E80] uppercase tracking-widest flex items-center gap-1.5"><HospitalIcon className="w-3.5 h-3.5" />かかりつけ医</span>
               {visibilityBadge('doctors')}
             </div>
             {doctors.map(d => (
@@ -456,7 +460,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
         {tab === 'group' && (
           <div>
             <div className="bg-white rounded-2xl p-5 border border-[#E0EAE2] shadow-sm">
-              <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-3">👥 所属グループ</div>
+              <div className="text-xs font-black text-[#7A8E80] uppercase tracking-widest mb-3 flex items-center gap-1.5"><UsersIcon className="w-3.5 h-3.5" />所属グループ</div>
               {allGroups.length === 0 ? (
                 <div className="text-sm text-[#7A8E80]">この園にはグループが設定されていません</div>
               ) : (
@@ -468,7 +472,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
                         className={`w-5 h-5 rounded-lg border-2 flex items-center justify-center transition-all flex-shrink-0 ${selectedGroupIds.includes(g.id) ? 'bg-[#1A6640] border-[#1A6640]' : 'bg-white border-[#E0EAE2]'}`}
                         onClick={() => toggleGroup(g.id)}
                       >
-                        {selectedGroupIds.includes(g.id) && <span className="text-white text-xs font-black">✓</span>}
+                        {selectedGroupIds.includes(g.id) && <CheckMarkIcon className="w-3 h-3 text-white" />}
                       </div>
                       <span className="text-sm font-bold text-[#0E1A12]">{g.name}</span>
                       <input type="checkbox" className="sr-only" checked={selectedGroupIds.includes(g.id)} onChange={() => toggleGroup(g.id)} />
@@ -486,7 +490,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
                   disabled={savingGroups}
                   className={'w-full py-4 rounded-2xl font-black text-lg text-white ' + (savedTab === 'group' ? 'bg-[#238C56]' : 'bg-[#1A6640]') + ' disabled:opacity-50'}
                 >
-                  {savingGroups ? '保存中...' : savedTab === 'group' ? '✓ 保存しました' : 'グループを保存する'}
+                  {savingGroups ? '保存中...' : savedTab === 'group' ? <span className="flex items-center justify-center gap-2"><CheckMarkIcon className="w-5 h-5" />保存しました</span> : 'グループを保存する'}
                 </button>
               </div>
             </div>
@@ -502,16 +506,16 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
           {nurseryId && (
             <button
               onClick={handleUnlinkNursery}
-              className="w-full py-3 rounded-2xl font-bold text-sm text-[#926010] bg-[#FDF5E4] border border-[#E8C880]"
+              className="w-full py-3 rounded-2xl font-bold text-sm text-[#926010] bg-[#FDF5E4] border border-[#E8C880] flex items-center justify-center gap-1.5"
             >
-              🏫 施設との紐づけを解除する（卒園・退所時など）
+              <SchoolIcon className="w-4 h-4" />施設との紐づけを解除する（卒園・退所時など）
             </button>
           )}
           <button
             onClick={handleDelete}
-            className="w-full py-3 rounded-2xl font-bold text-sm text-[#B83030] bg-[#FCEAEA] border border-[#E8AAAA]"
+            className="w-full py-3 rounded-2xl font-bold text-sm text-[#B83030] bg-[#FCEAEA] border border-[#E8AAAA] flex items-center justify-center gap-1.5"
           >
-            🗑️ この情報を削除する
+            <TrashIcon className="w-4 h-4" />この情報を削除する
           </button>
         </div>
       )}
