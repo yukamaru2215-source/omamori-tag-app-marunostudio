@@ -87,7 +87,7 @@ export default function Home() {
               href="/guide"
               className="flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm text-[#1A6640] border border-[#B8D9C8] bg-white"
             >
-              <BookIcon className="w-4 h-4" />個人利用の方向け使い方ガイド
+              <BookIcon className="w-4 h-4" />使い方ガイド
             </Link>
             <Link
               href="/faq"

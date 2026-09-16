@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Zen_Maru_Gothic, Noto_Sans_JP } from 'next/font/google'
-import { TagIcon, PrinterIcon } from '../../components/icons'
+import { TagIcon, PrinterIcon, MailIcon, SyringeIcon, UnlockIcon, LockIcon, ClipboardIcon, WarningIcon } from '../../components/icons'
 
 const zenMaru = Zen_Maru_Gothic({ weight: '900', variable: '--font-zen-maru' })
 const notoSansJP = Noto_Sans_JP({ weight: ['400', '700', '900'], variable: '--font-noto-sans-jp' })
@@ -51,9 +51,17 @@ export default function GuidePrintPage() {
         <MiniPhone>
           <div className="text-[8.5px] font-black text-gray-500 mb-1">保護者ログイン</div>
           <div className="space-y-1">
-            <div className="border border-gray-200 rounded-md text-center py-1 text-[8.5px] font-bold text-gray-700">🌐 Googleで続ける</div>
-            <div className="relative border border-[#B8D9C8] bg-[#E6F4EC] text-[#1A6640] rounded-md text-center py-1 text-[8.5px] font-bold">
-              ✉️ 新規登録（メール）
+            <div className="border border-gray-200 rounded-md text-center py-1 text-[8.5px] font-bold text-gray-700 flex items-center justify-center gap-1">
+              <svg width="9" height="9" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+              Googleで続ける
+            </div>
+            <div className="relative border border-[#B8D9C8] bg-[#E6F4EC] text-[#1A6640] rounded-md text-center py-1 text-[8.5px] font-bold flex items-center justify-center gap-1">
+              <MailIcon className="w-2.5 h-2.5" />新規登録（メール）
               <Pin n={1} />
             </div>
           </div>
@@ -98,7 +106,7 @@ export default function GuidePrintPage() {
           <div className="text-[9px] font-bold text-gray-400">緊急連絡先</div>
           <div className="border border-gray-200 rounded-md px-1 py-0.5 text-[8.5px] mb-1">母：090-xxxx</div>
           <div className="flex gap-1">
-            <div className="flex-1 bg-[#A83A34] text-white rounded text-center py-0.5 text-[9px] font-bold">💉 あり</div>
+            <div className="flex-1 bg-[#A83A34] text-white rounded text-center py-0.5 text-[9px] font-bold flex items-center justify-center gap-0.5"><SyringeIcon className="w-2.5 h-2.5" />あり</div>
             <div className="flex-1 border border-gray-200 rounded text-center py-0.5 text-[9px] text-gray-500">なし</div>
           </div>
         </MiniPhone>
@@ -107,16 +115,16 @@ export default function GuidePrintPage() {
     {
       num: '4',
       title: '公開する項目を選ぶ',
-      desc: '各項目の🔓🔒ボタンで「公開」か「非表示」かを選べます。',
+      desc: '各項目の公開/鍵付きボタンで「公開」か「非表示」かを選べます。',
       mock: (
         <MiniPhone>
           <div className="flex items-center justify-between mb-1">
             <div className="text-[9px] font-bold text-gray-500">緊急連絡先</div>
-            <div className="bg-[#E6F4EC] text-[#1A6640] border border-[#B8D9C8] rounded-full px-1.5 py-0.5 text-[9px] font-bold">🔓 公開</div>
+            <div className="bg-[#E6F4EC] text-[#1A6640] border border-[#B8D9C8] rounded-full px-1.5 py-0.5 text-[9px] font-bold flex items-center gap-0.5"><UnlockIcon className="w-2.5 h-2.5" />公開</div>
           </div>
           <div className="relative flex items-center justify-between">
             <div className="text-[9px] font-bold text-gray-500">フルネーム</div>
-            <div className="bg-[#F4EBDA] text-[#8A5A12] border border-[#E8C880] rounded-full px-1.5 py-0.5 text-[9px] font-bold">🔒 非表示</div>
+            <div className="bg-[#F4EBDA] text-[#8A5A12] border border-[#E8C880] rounded-full px-1.5 py-0.5 text-[9px] font-bold flex items-center gap-0.5"><LockIcon className="w-2.5 h-2.5" />非表示</div>
             <Pin n={1} />
           </div>
         </MiniPhone>
@@ -130,8 +138,8 @@ export default function GuidePrintPage() {
         <MiniPhone>
           <div className="text-[9px] font-bold text-gray-400 mb-0.5">一般向けURL</div>
           <div className="bg-[#F4F7F5] border border-gray-200 rounded px-1 py-0.5 text-[8px] font-mono text-gray-600 break-all mb-1">omamori-tag.app/kid/a1b2…</div>
-          <div className="relative bg-[#1A6640] text-white rounded text-center py-1 text-[8.5px] font-bold mb-1">
-            📋 URLをコピー
+          <div className="relative bg-[#1A6640] text-white rounded text-center py-1 text-[8.5px] font-bold mb-1 flex items-center justify-center gap-1">
+            <ClipboardIcon className="w-2.5 h-2.5" />URLをコピー
             <Pin n={1} />
           </div>
           <div className="w-9 h-9 mx-auto bg-[repeating-conic-gradient(#0E1A12_0deg_90deg,white_90deg_180deg)] rounded-sm" />
@@ -150,8 +158,8 @@ export default function GuidePrintPage() {
               <Pin n={1} />
             </div>
           </div>
-          <div className="relative bg-[#A83A34] text-white rounded text-center py-1 text-[7.5px] font-bold">
-            🚨 緊急通知を送る
+          <div className="relative bg-[#A83A34] text-white rounded text-center py-1 text-[7.5px] font-bold flex items-center justify-center gap-1">
+            <WarningIcon className="w-2.5 h-2.5" />緊急通知を送る
             <Pin n={2} />
           </div>
         </MiniPhone>

@@ -264,7 +264,9 @@ export default function KidPage({ params }: { params: Promise<{ slug: string }> 
           <div className="w-16 h-16 rounded-2xl bg-[#E6F4EC] flex items-center justify-center flex-shrink-0"><ShieldIcon className="w-8 h-8 text-[#1A6640]" /></div>
           <div>
             <div className="text-2xl font-black text-[#0E1A12]">{child.display_name}</div>
-            <div className="text-xs text-[#7A8E80] mt-1">{child.kana}</div>
+            {(vis.full_name === 'public' || staffAuthed) && child.kana && (
+              <div className="text-xs text-[#7A8E80] mt-1">{child.kana}</div>
+            )}
             {(vis.full_name === 'public' || staffAuthed) && child.full_name && (
               <div className="text-xs text-[#7A8E80] mt-1 flex items-center gap-1"><CardIcon className="w-3 h-3" />{child.full_name}</div>
             )}

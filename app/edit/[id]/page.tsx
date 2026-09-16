@@ -271,8 +271,12 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
               <input value={form.full_name} onChange={e => setForm({ ...form, full_name: e.target.value })} className="w-full border border-[#E0EAE2] rounded-xl px-4 py-3 text-sm outline-none" />
             </div>
             <div>
-              <label className="block text-xs font-black text-[#7A8E80] mb-1">よみがな</label>
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-xs font-black text-[#7A8E80]">よみがな</label>
+                {visibilityBadge('full_name')}
+              </div>
               <input value={form.kana} onChange={e => setForm({ ...form, kana: e.target.value })} className="w-full border border-[#E0EAE2] rounded-xl px-4 py-3 text-sm outline-none" />
+              <div className="text-xs text-[#B0C0B8] mt-1">フルネームと同じ公開範囲になります</div>
             </div>
             <div>
               <div className="flex items-center justify-between mb-1">
