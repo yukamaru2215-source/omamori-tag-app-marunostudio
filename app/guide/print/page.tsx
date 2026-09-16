@@ -51,7 +51,7 @@ export default function GuidePrintPage() {
         <MiniPhone>
           <div className="text-[8.5px] font-black text-gray-500 mb-1">保護者ログイン</div>
           <div className="space-y-1">
-            <div className="border border-gray-200 rounded-md text-center py-1 text-[8.5px] font-bold text-gray-700">🌐 Googleでログイン</div>
+            <div className="border border-gray-200 rounded-md text-center py-1 text-[8.5px] font-bold text-gray-700">🌐 Googleで続ける</div>
             <div className="relative border border-[#B8D9C8] bg-[#E6F4EC] text-[#1A6640] rounded-md text-center py-1 text-[8.5px] font-bold">
               ✉️ 新規登録（メール）
               <Pin n={1} />

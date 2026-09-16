@@ -275,7 +275,7 @@ export default function GuidePage() {
         <span className="step__num">02</span>
         <div className="step__kicker">アカウント</div>
         <h2>保護者としてログインする</h2>
-        <p className="step__lede">Googleアカウントをお持ちなら一番早く、お持ちでない場合はメールアドレスで新規登録できます。すでにアカウントがあれば、いつでもここからログインし直せます。</p>
+        <p className="step__lede">「Googleで続ける」は、初めての方は自動で新規登録、すでにお持ちの方はそのままログインになります。Googleアカウントを使わない場合は、メールアドレスでログイン・新規登録できます。</p>
         <ol className="callouts">
           <li><span className="dot">1</span><span className="txt">初めて使う方は<strong>「✉️ 新規登録（メール）」</strong>を選びます</span></li>
           <li><span className="dot">2</span><span className="txt">確認メールが届くので、本文のリンクを開いて登録を完了させます</span></li>
@@ -288,15 +288,15 @@ export default function GuidePage() {
             <div className="screen-body" style={{textAlign: 'center', paddingTop: '34px'}}>
               <div style={{fontSize: '34px', marginBottom: '10px'}}>🔑</div>
               <div className="app-h1" style={{fontSize: '16px'}}>保護者ログイン</div>
-              <div className="app-muted" style={{margin: '6px 0 22px'}}>ログイン方法を選択してください</div>
+              <div className="app-muted" style={{margin: '6px 0 22px'}}>ログイン、または新規登録してください</div>
               <div style={{display: 'flex', flexDirection: 'column', gap: '9px', textAlign: 'left'}}>
                 <div className="app-btn outline" style={{display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center'}}>
-                  <span style={{fontSize: '12px'}}>🌐</span> Googleでログイン
+                  <span style={{fontSize: '12px'}}>🌐</span> Googleで続ける
                 </div>
-                <div className="app-btn primary" style={{position: 'relative'}}>📧 メールアドレスでログイン
+                <div className="app-btn primary">📧 メールアドレスでログイン</div>
+                <div className="app-btn outline green" style={{position: 'relative'}}>✉️ 新規登録（メール）
                   <span className="pin" style={{top: '-11px', right: '-11px'}}>1</span>
                 </div>
-                <div className="app-btn outline green">✉️ 新規登録（メール）</div>
               </div>
               <div className="app-muted" style={{marginTop: '26px'}}>🔒 SSL暗号化通信で安全に管理されます</div>
             </div>
