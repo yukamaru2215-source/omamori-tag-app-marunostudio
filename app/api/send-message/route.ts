@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import webpush from 'web-push'
 import { supabaseAdmin } from '@/lib/supabase-admin'
+import { verifyStaffSession } from '@/lib/staffAuth'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -13,10 +14,14 @@ webpush.setVapidDetails(
 
 export async function POST(request: NextRequest) {
   try {
-    const { nursery_id, title, body, send_to, group_ids } = await request.json()
+    const { nursery_id, title, body, send_to, group_ids, staff_token } = await request.json()
 
     if (!nursery_id || !title || !body) {
       return NextResponse.json({ error: '必須項目が不足しています' }, { status: 400 })
+    }
+
+    if (!(await verifyStaffSession(nursery_id, staff_token))) {
+      return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401 })
     }
 
     // 園名を取得

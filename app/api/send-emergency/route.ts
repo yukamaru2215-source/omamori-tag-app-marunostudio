@@ -96,5 +96,5 @@ export async function POST(req: NextRequest) {
   // ログ記録
   await supabase.from('notification_logs').insert({ child_id: childId, lat, lng })
 
-  return NextResponse.json({ ok: true, email: parentEmail })
+  return NextResponse.json({ ok: true })
 }

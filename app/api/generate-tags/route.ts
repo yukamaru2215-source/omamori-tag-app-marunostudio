@@ -4,6 +4,16 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 
 export async function POST(request: NextRequest) {
   try {
+    const authHeader = request.headers.get('authorization') ?? ''
+    const accessToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : ''
+    const { data: { user } } = accessToken
+      ? await supabaseAdmin.auth.getUser(accessToken)
+      : { data: { user: null } }
+
+    if (!user || user.email !== process.env.NEXT_PUBLIC_ADMIN_EMAIL) {
+      return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401 })
+    }
+
     const { count } = await request.json()
 
     if (!count || count < 1 || count > 200) {

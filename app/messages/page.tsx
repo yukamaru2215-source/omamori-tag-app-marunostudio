@@ -23,6 +23,7 @@ type RecipientEntry = { parent_id: string; email: string; label: string }
 export default function MessagesPage() {
   const router = useRouter()
   const [nurseryId, setNurseryId] = useState<string | null>(null)
+  const [staffToken, setStaffToken] = useState<string | null>(null)
   const [notAuthed, setNotAuthed] = useState(false)
   const [loading, setLoading] = useState(true)
   const [tab, setTab] = useState<'list' | 'create'>('list')
@@ -48,6 +49,7 @@ export default function MessagesPage() {
       const token = JSON.parse(raw)
       if (new Date(token.expiresAt) < new Date()) { setNotAuthed(true); setLoading(false); return }
       setNurseryId(token.nurseryId)
+      setStaffToken(token.token)
     } catch {
       setNotAuthed(true)
       setLoading(false)
@@ -131,6 +133,7 @@ export default function MessagesPage() {
           body: body.trim(),
           send_to: sendTo,
           group_ids: sendTo === 'groups' ? selectedGroups : [],
+          staff_token: staffToken,
         }),
       })
       const result = await res.json()
@@ -153,7 +156,7 @@ export default function MessagesPage() {
       const res = await fetch('/api/send-reminder', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message_id: messageId }),
+        body: JSON.stringify({ message_id: messageId, staff_token: staffToken }),
       })
       const result = await res.json()
       if (res.ok) {

@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { supabaseAdmin } from '@/lib/supabase-admin'
+import { verifyStaffSession } from '@/lib/staffAuth'
 import { buildEmailHtml } from '../send-message/route'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(request: NextRequest) {
   try {
-    const { message_id } = await request.json()
+    const { message_id, staff_token } = await request.json()
 
     if (!message_id) {
       return NextResponse.json({ error: 'message_id が必要です' }, { status: 400 })
@@ -22,6 +23,10 @@ export async function POST(request: NextRequest) {
 
     if (!message) {
       return NextResponse.json({ error: 'メッセージが見つかりません' }, { status: 404 })
+    }
+
+    if (!(await verifyStaffSession(message.nursery_id, staff_token))) {
+      return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401 })
     }
 
     // 受信者一覧を取得
