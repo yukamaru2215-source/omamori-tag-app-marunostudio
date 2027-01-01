@@ -45,7 +45,8 @@ export function hasVoice(t: Pick<KoeTag, 'audio_path' | 'deleted_at'>) {
 
 export async function getKoeTag(id: string): Promise<KoeTag | null> {
   if (!isValidId(id)) return null
-  const { data } = await supabaseAdmin.from('koe_tags').select('*').eq('id', id).maybeSingle()
+  const { data, error } = await supabaseAdmin.from('koe_tags').select('*').eq('id', id).maybeSingle()
+  if (error) console.error('[koe getKoeTag]', error.code, error.message)
   return (data as KoeTag) ?? null
 }
 
@@ -75,7 +76,12 @@ export async function isAdmin(request: NextRequest) {
   const authHeader = request.headers.get('authorization') ?? ''
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : ''
   if (!token) return false
-  const { data: { user } } = await supabaseAdmin.auth.getUser(token)
+  const { data: { user }, error } = await supabaseAdmin.auth.getUser(token)
+  if (error) {
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? ''
+    // 鍵そのものは出さず、形だけ記録する
+    console.error('[koe isAdmin] getUser', error.status, error.message, { keyLen: key.length, keyHead: key.slice(0, 3), keyHasSpace: /\s/.test(key) })
+  }
   return !!user && user.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL
 }
 
