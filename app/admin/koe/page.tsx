@@ -50,6 +50,11 @@ export default function AdminKoePage() {
   const [qrId, setQrId] = useState<string | null>(null)
   const [filter, setFilter] = useState<Filter>('all')
   const [memoEdit, setMemoEdit] = useState<Record<string, string>>({})
+  const [picked, setPicked] = useState<string[]>([])
+
+  function togglePick(id: string) {
+    setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))
+  }
 
   const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL
 
@@ -139,7 +144,7 @@ export default function AdminKoePage() {
 
   return (
     <main className="min-h-screen bg-[#F4F7F5]">
-      <div className="max-w-md mx-auto p-4 pb-16">
+      <div className="max-w-md mx-auto p-4 pb-28">
         <div className="flex items-center justify-between py-4 mb-4">
           <div>
             <div className="text-xs text-[#7A8E80]">管理者画面</div>
@@ -181,14 +186,33 @@ export default function AdminKoePage() {
           ))}
         </div>
 
+        {shown.length > 0 && (
+          <div className="flex items-center justify-between mb-3 text-xs">
+            <button
+              onClick={() => {
+                const ids = shown.map((t) => t.id)
+                const all = ids.every((id) => picked.includes(id))
+                setPicked(all ? picked.filter((id) => !ids.includes(id)) : Array.from(new Set([...picked, ...ids])))
+              }}
+              className="font-bold text-[#1A6640] underline"
+            >
+              {shown.every((t) => picked.includes(t.id)) ? '表示中の選択をはずす' : `表示中の${shown.length}件をすべて選ぶ`}
+            </button>
+            {picked.length > 0 && <button onClick={() => setPicked([])} className="text-[#7A8E80] underline">選択をすべてはずす</button>}
+          </div>
+        )}
+
         {shown.map((t) => {
           const s = status(t)
           const isNew = newIds?.includes(t.id)
           const locked = t.locked_until && new Date(t.locked_until) > new Date()
           return (
-            <div key={t.id} className={`bg-white rounded-2xl border shadow-sm mb-3 p-4 ${isNew ? 'border-[#1A6640]' : 'border-[#E0EAE2]'}`}>
+            <div key={t.id} className={`bg-white rounded-2xl border shadow-sm mb-3 p-4 ${picked.includes(t.id) ? 'border-[#1A6640] ring-2 ring-[#B2D8C0]' : isNew ? 'border-[#1A6640]' : 'border-[#E0EAE2]'}`}>
               <div className="flex items-center justify-between mb-1">
-                <div className="font-mono text-sm font-bold text-[#0E1A12]">{t.id}</div>
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" checked={picked.includes(t.id)} onChange={() => togglePick(t.id)} className="w-5 h-5 accent-[#1A6640]" />
+                  <span className="font-mono text-sm font-bold text-[#0E1A12]">{t.id}</span>
+                </label>
                 {s === 'ready' && <span className="text-xs font-bold text-[#1A6640] bg-[#E6F4EC] px-2 py-1 rounded-full">✅ 登録済み</span>}
                 {s === 'empty' && <span className="text-xs font-bold text-[#7A8E80] bg-[#F4F7F5] px-2 py-1 rounded-full">未登録</span>}
                 {s === 'deleted' && <span className="text-xs font-bold text-[#B83030] bg-[#FBEAEA] px-2 py-1 rounded-full">消した声</span>}
@@ -256,6 +280,17 @@ export default function AdminKoePage() {
           </div>
         )}
       </div>
+
+      {picked.length > 0 && (
+        <div className="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E0EAE2] shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+          <div className="max-w-md mx-auto p-3 flex gap-2">
+            <button onClick={() => window.open(`/admin/koe/card?ids=${picked.join(',')}`, '_blank')} className="flex-1 bg-[#1A6640] text-white py-3 rounded-xl font-bold text-sm">
+              📇 選んだ{picked.length}件のカードを印刷
+            </button>
+            <button onClick={() => setPicked([])} className="px-4 bg-white text-[#7A8E80] rounded-xl font-bold text-xs border border-[#E0EAE2]">はずす</button>
+          </div>
+        </div>
+      )}
     </main>
   )
 }
