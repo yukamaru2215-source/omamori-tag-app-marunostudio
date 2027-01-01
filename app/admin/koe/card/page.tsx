@@ -17,7 +17,7 @@ function chunk<T>(arr: T[], size: number): T[][] {
 }
 
 function Card({ row, siteUrl }: { row: Row; siteUrl: string }) {
-  const url = `${siteUrl}/koe/${row.id}`
+  const url = `${siteUrl}/${row.id}`
   const qr = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=2&data=${encodeURIComponent(url)}`
   return (
     <div className="w-[105mm] h-[74.25mm] p-[5mm] border border-dashed border-gray-300 bg-[#FBF6EC] text-[#3B2E22] flex flex-col overflow-hidden" style={{ breakInside: 'avoid' }}>
@@ -54,7 +54,7 @@ function CardSheet() {
   const ids = params.get('ids') ?? ''
   const [rows, setRows] = useState<Row[] | null>(null)
   const [error, setError] = useState('')
-  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || (typeof window !== 'undefined' ? window.location.origin : '')
+  const siteUrl = process.env.NEXT_PUBLIC_KOE_URL || (typeof window !== 'undefined' ? `${window.location.origin}/koe` : '')
 
   useEffect(() => {
     async function load() {

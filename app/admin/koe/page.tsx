@@ -113,7 +113,7 @@ export default function AdminKoePage() {
     }
   }
 
-  function koeUrl(id: string) { return `${baseUrl}/koe/${id}` }
+  function koeUrl(id: string) { return `${process.env.NEXT_PUBLIC_KOE_URL || `${baseUrl}/koe`}/${id}` }
 
   function copyUrl(id: string) {
     navigator.clipboard.writeText(koeUrl(id))
