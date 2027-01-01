@@ -14,5 +14,13 @@
   "images": { "binding": "IMAGES" },
   // 毎日 日本時間の朝6時（UTC 21:00）に Supabase を起こす
   "triggers": { "crons": ["0 21 * * *"] },
+  // 公開しても問題ない設定。大事な鍵3つは Cloudflare の画面で Secrets として入れる
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://auakiedvlkchzurcehfm.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF1YWtpZWR2bGtjaHp1cmNlaGZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUxNjkxOTcsImV4cCI6MjA5MDc0NTE5N30.JiYqg539i7zptQ4gps40IH-sqDyD9hGp7i9a8LJQF4I",
+    "NEXT_PUBLIC_VAPID_PUBLIC_KEY": "BL_4SMJFrppe-AEEOQQfOeyphJ8sjZl51xDR6d8Yzzehm-KVEU4NvtqtkP1cD2GZsSCtdur8_bibR7pjaVxYcrk",
+    "NEXT_PUBLIC_ADMIN_EMAIL": "yukamaru2215@gmail.com",
+    "NEXT_PUBLIC_APP_URL": "https://tag.marunostudio.com"
+  },
   "observability": { "enabled": true }
 }

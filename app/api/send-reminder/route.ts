@@ -4,7 +4,12 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 import { verifyStaffSession } from '@/lib/staffAuth'
 import { buildEmailHtml } from '../send-message/route'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// 鍵は動くときに読む（Cloudflareでは組み立てのときに鍵がないため）
+let resendClient: Resend | null = null
+function getResend() {
+  if (!resendClient) resendClient = new Resend(process.env.RESEND_API_KEY)
+  return resendClient
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -59,7 +64,7 @@ export async function POST(request: NextRequest) {
         const trackingUrl = `${baseUrl}/api/read-message/${message_id}?pid=${parent_id}`
         const html = buildEmailHtml(nurseryName, message.title, message.body, trackingUrl, true)
 
-        const { error } = await resend.emails.send({
+        const { error } = await getResend().emails.send({
           from: 'noreply@marunostudio.com',
           to: email,
           subject: `【リマインド】【${nurseryName}】${message.title}`,

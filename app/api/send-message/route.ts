@@ -4,15 +4,26 @@ import webpush from 'web-push'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { verifyStaffSession } from '@/lib/staffAuth'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// 鍵は動くときに読む（Cloudflareでは組み立てのときに鍵がないため）
+let resendClient: Resend | null = null
+function getResend() {
+  if (!resendClient) resendClient = new Resend(process.env.RESEND_API_KEY)
+  return resendClient
+}
 
-webpush.setVapidDetails(
-  'mailto:noreply@marunostudio.com',
-  process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
-  process.env.VAPID_PRIVATE_KEY!
-)
+let vapidReady = false
+function setupVapid() {
+  if (vapidReady) return
+  webpush.setVapidDetails(
+    'mailto:noreply@marunostudio.com',
+    process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
+    process.env.VAPID_PRIVATE_KEY!
+  )
+  vapidReady = true
+}
 
 export async function POST(request: NextRequest) {
+  setupVapid()
   try {
     const { nursery_id, title, body, send_to, group_ids, staff_token } = await request.json()
 
@@ -123,7 +134,7 @@ export async function POST(request: NextRequest) {
 
         const html = buildEmailHtml(nursery.name, title, body, trackingUrl, false)
 
-        const { error } = await resend.emails.send({
+        const { error } = await getResend().emails.send({
           from: 'noreply@marunostudio.com',
           to: email,
           subject: `【${nursery.name}】${title}`,
