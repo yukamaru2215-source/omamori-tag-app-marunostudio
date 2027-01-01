@@ -243,6 +243,43 @@ function pickMime() {
   return ''
 }
 
+// 選んだ音のファイルを、ひとつの声（モノラル・22kHz・最大30秒）のWAVに直す
+async function toWav(file: Blob): Promise<Blob> {
+  const AC: typeof AudioContext = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+  const ctx = new AC()
+  let decoded: AudioBuffer
+  try {
+    const data = await file.arrayBuffer()
+    decoded = await new Promise<AudioBuffer>((resolve, reject) => {
+      const p = ctx.decodeAudioData(data, resolve, reject)
+      if (p && typeof p.then === 'function') p.then(resolve, reject)
+    })
+  } finally {
+    ctx.close?.()
+  }
+  const rate = 22050
+  const len = Math.min(Math.ceil(decoded.duration * rate), MAX_SEC * rate)
+  if (len <= 0) throw new Error('empty')
+  const off = new OfflineAudioContext(1, len, rate)
+  const src = off.createBufferSource()
+  src.buffer = decoded
+  src.connect(off.destination)
+  src.start()
+  const out = await off.startRendering()
+  const pcm = out.getChannelData(0)
+  const buf = new ArrayBuffer(44 + pcm.length * 2)
+  const v = new DataView(buf)
+  const w = (o: number, t: string) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)) }
+  w(0, 'RIFF'); v.setUint32(4, 36 + pcm.length * 2, true); w(8, 'WAVE'); w(12, 'fmt ')
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true)
+  v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, pcm.length * 2, true)
+  for (let i = 0; i < pcm.length; i++) {
+    const x = Math.max(-1, Math.min(1, pcm[i]))
+    v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true)
+  }
+  return new Blob([buf], { type: 'audio/wav' })
+}
+
 function Register({ id, onDone }: { id: string; onDone: () => void }) {
   const [step, setStep] = useState<Step>('intro')
   const [audio, setAudio] = useState<Blob | null>(null)
@@ -403,13 +440,21 @@ function Recorder({ audioUrl, onVoice }: { audioUrl: string | null; onVoice: (b:
     setRecording(false)
   }
 
-  function onFile(e: React.ChangeEvent<HTMLInputElement>) {
+  const [converting, setConverting] = useState(false)
+
+  async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]
     e.target.value = ''
     if (!f) return
-    if (f.size > 5 * 1024 * 1024) { setError('ファイルが大きすぎます（5MBまで）。30秒くらいまでの声にしてください'); return }
-    setError('')
-    onVoice(f)
+    if (f.size > 60 * 1024 * 1024) { setError('ファイルが大きすぎます。30秒くらいまでの声にしてください'); return }
+    setError(''); setConverting(true)
+    try {
+      // ボイスメモ（.m4a / .qta など）は、どのスマホでも流せる形（WAV）に直してから使う
+      onVoice(await toWav(f))
+    } catch {
+      setError('このファイルは読めませんでした。その場で録音するか、別の録音を選んでください')
+    }
+    setConverting(false)
   }
 
   return (
@@ -433,10 +478,13 @@ function Recorder({ audioUrl, onVoice }: { audioUrl: string | null; onVoice: (b:
 
       {audioUrl && !recording && <audio src={audioUrl} controls className="w-full" />}
 
-      <input ref={fileRef} type="file" accept="audio/*" className="hidden" onChange={onFile} />
-      <button onClick={() => fileRef.current?.click()} disabled={recording} className="text-sm font-bold underline disabled:opacity-40" style={{ color: C.accentDark }}>
-        ボイスメモから選ぶ
+      <input ref={fileRef} type="file" accept="audio/*,.m4a,.qta,.caf,.aac,.mp3,.wav,.mov,video/quicktime" className="hidden" onChange={onFile} />
+      <button onClick={() => fileRef.current?.click()} disabled={recording || converting} className="text-sm font-bold underline disabled:opacity-40" style={{ color: C.accentDark }}>
+        {converting ? '読み込んでいます…' : 'ボイスメモから選ぶ'}
       </button>
+      <div className="text-xs text-center leading-relaxed" style={{ color: C.sub }}>
+        iPhoneのボイスメモは、先に録音の「…」→「共有」→「"ファイル"に保存」をしてから選んでください。長いときは、はじめの30秒だけ入ります。
+      </div>
       {error && <div className="text-sm text-center leading-relaxed" style={{ color: C.accentDark }}>{error}</div>}
     </div>
   )
