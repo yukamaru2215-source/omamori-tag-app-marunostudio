@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { secret } from '@/lib/secret'
 
 // 鍵は組み立てのときには読まず、初めて使うときに読む（Cloudflareでは鍵が動くときだけ渡されるため）
 let client: SupabaseClient | null = null
@@ -7,7 +8,7 @@ function getClient(): SupabaseClient {
   if (!client) {
     client = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      secret('SUPABASE_SERVICE_ROLE_KEY'),
       {
         auth: {
           autoRefreshToken: false,

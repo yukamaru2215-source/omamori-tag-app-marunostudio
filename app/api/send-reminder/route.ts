@@ -3,11 +3,12 @@ import { Resend } from 'resend'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { verifyStaffSession } from '@/lib/staffAuth'
 import { buildEmailHtml } from '../send-message/route'
+import { secret } from '@/lib/secret'
 
 // 鍵は動くときに読む（Cloudflareでは組み立てのときに鍵がないため）
 let resendClient: Resend | null = null
 function getResend() {
-  if (!resendClient) resendClient = new Resend(process.env.RESEND_API_KEY)
+  if (!resendClient) resendClient = new Resend(secret('RESEND_API_KEY'))
   return resendClient
 }
 

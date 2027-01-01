@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { secret } from '@/lib/secret'
 
 export async function POST(req: NextRequest) {
   const { childId, lat, lng, message } = await req.json()
 
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
+    secret('SUPABASE_SERVICE_ROLE_KEY')
   )
 
   // 1分以内の重複チェック
@@ -64,7 +65,7 @@ export async function POST(req: NextRequest) {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+      'Authorization': `Bearer ${secret('RESEND_API_KEY')}`,
     },
     body: JSON.stringify({
       from: 'おまもりタグ <noreply@marunostudio.com>',
