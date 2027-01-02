@@ -33,6 +33,11 @@ function Card({ row, siteUrl }: { row: Row; siteUrl: string }) {
         <div><span className="font-black text-[#D9744A]">③</span> 下の「ひみつの番号」を入れて登録</div>
       </div>
 
+      <div className="mt-[2mm] rounded-sm bg-white/70 border border-[#E2D4BD] px-[2mm] py-[1mm] text-[6.8px] leading-snug">
+        <div><span className="font-black text-[#D9744A]">かざす場所</span>　iPhone：背面の上のほう（カメラのあたり）／Android：背面のまん中〜上のほう（NFCマークがあればそこ）</div>
+        <div>2〜3秒そのまま近づけてね。開かないときは、少しずらすか、QRコードからどうぞ。Androidは「NFC」をオンに。</div>
+      </div>
+
       <div className="mt-auto flex items-end gap-[3mm]">
         <div className="flex-1">
           <div className="text-[7px] font-bold text-[#7A6652]">ひみつの番号</div>
